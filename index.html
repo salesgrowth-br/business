@@ -633,10 +633,9 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-w
 /* Barra inferior: o menu do site, com o desenho da barra do aplicativo */
 .doca{position:fixed;z-index:25;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;width:min(1180px,calc(100vw - 40px));height:64px;padding:0 9px 0 12px;background:#fff;border:1px solid var(--linha);border-radius:32px;box-shadow:0 2px 10px rgba(1,3,20,.07)}
 .doca svg,.mais svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.doca-i{position:absolute;left:0;top:9px;height:44px;width:0;border-radius:26px;background:var(--gelo);opacity:0;transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1),opacity .2s}
 .doca a,.doca button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border-radius:26px;color:var(--cinza);font-size:14.5px;font-weight:500;line-height:1;letter-spacing:-.012em;text-decoration:none;white-space:nowrap;transition:color .18s,background .18s}
 @media (hover:hover){.doca a:hover,.doca .abre-mais:hover{color:var(--navy)}}
-.doca-g [aria-current],.doca .aqui{color:var(--navy);font-weight:600;letter-spacing:-.024em}
+.doca-g [aria-current],.doca .aqui{color:var(--navy)}
 .doca-g [aria-current] svg,.doca .aqui svg{color:var(--azul)}
 .doca .doca-m,.mais .doca-m{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--navy);font:600 16.5px/1 "Sora","Inter",sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
 .doca-m img{width:29px;height:auto;flex:none}
@@ -674,7 +673,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-w
 @media (max-width:700px){
   :root{--doca:calc(88px + env(safe-area-inset-bottom))}
   .doca{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;width:auto;height:64px;padding:0 5px;gap:3px}
-  .doca-i{top:5px;height:52px}
   .doca-g,.doca-f{display:contents}
   .doca .doca-e,.doca .so-largo,.doca .doca-m span{display:none}
   .doca a,.doca button{flex:1 1 0;min-width:0;min-height:52px;flex-direction:column;gap:5px;padding:0 2px;font-size:12px}
@@ -694,7 +692,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-w
 
 /* Diagnóstico */
 #diag{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 40px));max-height:min(780px,calc(100dvh - 40px));background:#fff;color:var(--navy);border-radius:34px 34px 34px 8px;overflow:auto}
-#diag:focus{outline:0}
+dialog:focus,dialog:focus-visible{outline:0!important}
 #diag::backdrop,.mais::backdrop{background:rgba(1,3,20,.62)}
 .dg-top{display:flex;justify-content:space-between;align-items:center;padding:18px 34px 8px;font-size:15px;color:var(--texto)}
 .dg-x{min-height:44px;font-weight:500;color:var(--navy);padding:0 4px}
@@ -898,7 +896,6 @@ textarea.dg-in{min-height:120px;resize:vertical}
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <nav class="doca" id="doca" aria-label="Principal">
-  <span class="doca-i" aria-hidden="true"></span>
   <a class="doca-m" href="#inicio" aria-label="Sales Growth, voltar ao início"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzk5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMzk5IiB4Mj0iNDk5IiB5Mj0iMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMwMDExQ0UiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDE1RkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2cpIiBkPSJNMzk4LjkgMjQyLjY5NEwzMTMuMzE3IDM4OS40NzlDMzEwLjA2MSAzOTUuMDYzIDMwNC4wNyAzOTguNSAyOTcuNTg5IDM5OC41SDE3LjIyNjZDMTIuODA3OCAzOTguNSAxMC4wNTUxIDM5My43MyAxMi4yNjg2IDM4OS45MjZMMzYuNDQ3MyAzNDguMzc3TDM2LjQ0NjMgMzQ4LjM3Nkw1OC42MTMzIDMxMC42MjZDNjEuODc2MyAzMDUuMDY5IDY3Ljg1MjEgMzAxLjY1MyA3NC4zMTM1IDMwMS42NTNIMjQzLjM4OUMyNTYuOTE1IDMwMS42NTMgMjY5LjQxNSAyOTQuNDY0IDI3Ni4xODYgMjgyLjc5MUwyOTkuNDM5IDI0Mi42OTRIMzk4LjlaTTQzNi41ODMgMTUxLjM2NEg0MzYuNTg0QzQzOS45NTkgMTUxLjM3NyA0NDMuNzYgMTUxLjA2NSA0NDcuMTk4IDE1MS40NThDNDUwLjYyIDE1MS44NDkgNDUzLjQ3OSAxNTIuOTIzIDQ1NS4wMjYgMTU1LjU2OEw0OTQuNTE1IDIyMy4wN0M0OTYuMTg4IDIyNS45MyA0OTcuOTQyIDIyOS45NCA0OTguODU3IDIzMy45MzlDNDk5Ljc3OCAyMzcuOTYyIDQ5OS44MjUgMjQxLjg1OSA0OTguMjMxIDI0NC41ODlWMjQ0LjU5TDQ4Ny44MjMgMjYyLjU0TDQ1Ny45IDMxMy44MDNDNDU2Ljc4NSAzMTUuNzA4IDQ1NS4wMDMgMzE2LjY0MyA0NTMuMjQyIDMxNi42NTFDNDUxLjQ4MyAzMTYuNjYgNDQ5LjcwMSAzMTUuNzQzIDQ0OC41ODQgMzEzLjg0Mkw0MDMuMTYzIDIzNi41MDhMNDAzLjAxOSAyMzYuMjYxSDMwMy4xNEwzNDcuNTkyIDE2MC4zNTRDMzUwLjgxNSAxNTQuODUgMzU2LjcwMiAxNTEuNDM2IDM2My4wOTcgMTUxLjM2NEwzODcuMDQxIDE1MS4wOTVMNDM2LjU4MyAxNTEuMzY0Wk0xNTMuOTI2IDAuNUg0MjkuNTkxQzQzNC4wMTQgMC41MDAzMyA0MzYuNzY1IDUuMjc4OTMgNDM0LjU0MyA5LjA4MzAxTDQxMS42ODQgNDguMjA3TDQxMS42ODMgNDguMjA4TDM4OC43NjYgODcuNzMxNEMzODUuNTE1IDkzLjMzNjcgMzc5LjUxMiA5Ni43OSAzNzMuMDE2IDk2Ljc5SDIwMy43NTVDMTkwLjI2NiA5Ni43OSAxNzcuNzkzIDEwMy45NCAxNzEuMDEgMTE1LjU2M0w5OS42Nzc3IDIzNy43OTRDOTYuNDIwOSAyNDMuMzc1IDkwLjQzMSAyNDYuODEgODMuOTUyMSAyNDYuODFINi4yNDAyM0MxLjgyMDU5IDI0Ni44MSAtMC45MzIwMzkgMjQyLjAzOCAxLjI4MzIgMjM4LjIzM0w4My4yMTI5IDk3LjU0MUw4My4yMTM5IDk3LjU0MkwxMzIuODE4IDEyLjU5NjdDMTM3LjE5MiA1LjEwNzcgMTQ1LjIzMSAwLjUgMTUzLjkyNiAwLjVaIi8+PC9zdmc+" alt="" width="34" height="27"><span>Sales Growth</span></a>
   <div class="doca-g">
     <a href="#servicos"><svg aria-hidden="true"><use href="#i-serv"/></svg>Serviços</a>
@@ -1253,7 +1250,7 @@ const IMG = {
     if (matchMedia('(pointer:fine)').matches) form.querySelector('input:checked, input, textarea')?.focus({ preventScroll: true });
     else { dlg.scrollTop = 0; dlg.tabIndex = -1; dlg.focus({ preventScroll: true }); }
   }
-  const open = () => { draw(); if (!dlg.open) dlg.showModal(); save(); };
+  const open = () => { if (!dlg.open) dlg.showModal(); draw(); save(); };
   dlg.setAttribute('aria-labelledby', 'dg-title');
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', save);
@@ -1271,10 +1268,13 @@ const marca = (grupo, ativo) => grupo.forEach(b => b.setAttribute('aria-pressed'
 
 /* Folha "Mais" do celular e do tablet */
 const mais = $('#mais');
-$('.abre-mais').onclick = () => mais.showModal();
+/* o foco vai para a janela, não para o primeiro link: assim nada abre com contorno. No toque, também não volta contornado para o botão */
+const janela = d => { d.tabIndex = -1; d.showModal(); d.focus({ preventScroll: true }); };
+$$('dialog').forEach(d => d.addEventListener('close', () => { if (matchMedia('(pointer:coarse)').matches) requestAnimationFrame(() => document.activeElement?.blur()); }));
+$('.abre-mais').onclick = () => janela(mais);
 mais.addEventListener('click', e => { if (e.target === mais || e.target.closest('a,button')) mais.close(); });
 
-/* Barra inferior: o indicador desliza até a seção que está na tela */
+/* Barra inferior: a seção que está na tela só muda de cor (ícone azul, nome escuro) */
 const doca = $('#doca'), itens = $$('.doca-g a, #mais li a[href^="#"]'), secoes = $$('main section[id]').filter(s => itens.some(a => a.hash === '#' + s.id)), hero = $('.hero');
 let alvo = null, parou, pedido;
 const naTela = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
@@ -1282,11 +1282,7 @@ const situa = () => {
   pedido = 0;
   const id = alvo || secoes.find(s => naTela(s, innerHeight * .4))?.id;
   itens.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  let item = $('[aria-current]', doca); const botao = $('.abre-mais');
-  botao.classList.toggle('aqui', !!id && !item?.offsetWidth);
-  if (id && !item?.offsetWidth) item = botao.offsetWidth ? botao : null;
-  const i = $('.doca-i').style; i.opacity = item ? 1 : 0;
-  if (item) { i.width = item.offsetWidth + 'px'; i.transform = `translateX(${item.offsetLeft}px)`; }
+  $('.abre-mais').classList.toggle('aqui', !!id && !$('[aria-current]', doca)?.offsetWidth);
 };
 const agenda = () => { pedido ||= requestAnimationFrame(situa); };
 addEventListener('scroll', () => { agenda(); clearTimeout(parou); parou = setTimeout(() => { alvo = null; agenda(); }, 160); }, { passive: true });
@@ -1483,7 +1479,7 @@ const mural = $('.mural'); mural.addEventListener('pointerenter', e => { if (e.p
 mural.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { sobre = true; pausa(); } }); mural.addEventListener('focusout', () => { sobre = false; pausa(); });
 let tx = null; st.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 st.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 45) { e.preventDefault(); mostra(fi + (d < 0 ? 1 : -1)); } });
-const amp = $('#amplia'), abreP = k => { $('img', amp).src = IMG[`assets/fb${k + 1}.webp`]; $('img', amp).alt = 'Print: ' + F[k][0]; amp.showModal(); pausa(); };
+const amp = $('#amplia'), abreP = k => { $('img', amp).src = IMG[`assets/fb${k + 1}.webp`]; $('img', amp).alt = 'Print: ' + F[k][0]; janela(amp); pausa(); };
 $('.lupa').onclick = () => abreP(fi); $$('[data-amplia]').forEach(b => b.onclick = () => abreP(+b.dataset.amplia));
 amp.onclick = e => { if (e.target.tagName !== 'IMG') amp.close(); }; amp.addEventListener('close', pausa);
 mostra(0);
